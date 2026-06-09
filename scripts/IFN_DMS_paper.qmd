@@ -1,0 +1,298 @@
+---
+title: "Uncovering determinants of type I interferon sensitivity across the coxsackievirus B3 proteome"
+format: html
+authors: "Sebastian Velandia Alvarez & Ron Geller"
+---
+
+# 1. Get the MFEs from the codon_tables applying the filtering for each region.
+```{r}
+#source("./1.DMS_analysis/parameter_file.R")
+source("./1.DMS_analysis/code/master_script.R")
+
+# Requires: 
+# region_library_info.xlsx -> defines names and general info of the codon_tables
+# comparisons_regiondms.csv -> defines the comparisons to get enrichment 
+# region_dms.fasta -> the fasta files that contain the CVB3 reference regions (p1, p2, p3)
+
+region_names = c("p1", "p2", "p3")
+
+for(r_name in region_names){
+    
+    
+    # This call passes "p1", then "p2", then "p3"
+    analyze_dms_cvb3(
+        parameter_file = "./1.DMS_analysis/parameters/parameter_file.R",
+        region = r_name 
+    )
+}
+
+# 1.2 Join the "per region" files into a single master table (includes muts and syns)
+
+join_master_table(region = region_names)
+
+region_dels = c("p2", "p3")
+join_master_table(region = region_dels, join_dels = TRUE)
+
+```
+
+# 2. Correct the DF to delete syn mutations and also to get differential selection
+```{r}
+
+# Remove syns form the master table and rename cols 
+source("1.DMS_analysis/code/4.removeSyns.R")
+
+removeSyn(data.dir = "../final_files/1.DMS_analysis/DMS_mfe_master_table/mfe_master_table.csv")
+
+# To get differential selection
+source("./1.DMS_analysis/code/5.getDiffsel.R")
+getDiffsel(
+  data.dir = "../intermediate_files/1.DMS_analysis_intermediate/mut_mfe_per_replica/mut_mfe_per_replica.csv/",
+  get_mut_diffsel = TRUE,
+  get_site_diffsel = TRUE,
+  write_site_per_replica = TRUE,
+  out.dir.mut = "../final_files/1.DMS_analysis/DMS_mut_diffsel/",
+  out.dir.site = "../final_files/1.DMS_analysis/DMS_site_diffsel/",
+  del_diffsel = TRUE, 
+  dels_dir = "../final_files/1.DMS_analysis/DMS_mfe_master_table/mfe_dels_table.csv",
+  out.dir.dels = "../final_files/1.DMS_analysis/DMS_dels_diffsel/")
+
+```
+
+# Plot of DMS analysis 
+```{r}
+source("./1.DMS_analysis/code/6.plot_DMS_data.R") 
+
+# Average fraction of amino acids observed 
+plotFractionAA(
+  stats_dir = "../final_files/1.DMS_analysis/DMS_stats", 
+  color_control = "#999999",
+  color_interferon = "#E64B35",
+  plot_style = "bar_plot",
+  out_dir_plot = "../final_files/1.DMS_analysis/plots/fig.1c_fraction_AA/", 
+  save_plot_data = TRUE,
+  out_dir_plot_data = "../final_files/1.DMS_analysis/plots/fig.1c_fraction_AA/",
+  plot_name = "Fig.1c_fraction_AA", 
+  plot_format = "pdf", 
+  plot_width = 5, 
+  plot_height = 4)
+ 
+
+# Plot reduction of viral populations upon IFN treatment 
+# qPCR 
+plotDMSpopulationReduction(
+  method = "qpcr",
+  plot_name = "Supp_fig1a_DMS_populations_reduction" ,
+  out_dir = "../final_files/1.DMS_analysis/plots/supp_1/",
+  data_dir = "../raw_data/3.reduction_DMS_populations/reduction_dms_populations_qpcr.csv",
+  control_color = "#999999",
+  interferon_color = "#E64B35",
+  plot_width = 5, 
+  plot_height = 4)
+
+# Plaque assay 
+plotDMSpopulationReduction(
+  method = "plaque_assay", # or qpcr
+  plot_name = "Supp_fig1b_DMS_populations_reduction" ,
+  out_dir = "../final_files/1.DMS_analysis/plots/supp_1/",
+  data_dir = "../raw_data/3.reduction_DMS_populations/reduction_dms_populations_plaque.csv",
+  control_color = "#999999",
+  interferon_color = "#E64B35",
+  plot_width = 5, 
+  plot_height = 4)
+
+# Plot correlation of MFEs site or mut.. change as desired 
+plotCorrelationMFE(
+  mut_or_site = "mutation_level", 
+  correlation_type = "pearson",
+  mfe_dir = "../intermediate_files/1.DMS_analysis_intermediate/mut_mfe_per_replica.csv/mut_mfe_syn_corrected.csv", 
+  plot_name = "Supp_fig.2_mutation_level_correlation_MFE",
+  color_p1 = "#099396", 
+  color_p2 = "#ed9c3a", 
+  color_p3 = "#bb3e0b",
+  out_dir = "../final_files/1.DMS_analysis/plots/supp_2/")
+
+
+source("./1.DMS_analysis/code/7.Correlation_MFE_ctr_ifn.R") 
+# To plot correlation between IFN and CTR MFEs. Fig. 1b
+plotCorrelationMFEs_conditions(
+  mfe_dir = "../intermediate_files/1.DMS_analysis_intermediate/mut_mfe_per_replica.csv/mut_mfe_syn_corrected.csv",
+  site_or_mut_mfe = "mut",
+  min_muts_per_site = 4,
+  plot_name = "Fig.1b_correlation_ctr_ifn_MFE",
+  out_dir = "../final_files/1.DMS_analysis/plots/fig.1b_correlation_ctr_ifn_mfe/",
+  color_p1 = "#099396", 
+  color_p2 = "#ed9c3a", 
+  color_p3 = "#bb3e0b",
+  write_plot_data = TRUE,
+  out_dir_plot_data = "../final_files/1.DMS_analysis/plots/fig.1b_correlation_ctr_ifn_mfe/",
+  plot_width = 200, 
+  plot_height = 100, 
+  plot_units = "mm")
+
+
+# Map of IFN profile across the proteome = Site differential selection
+source("./1.DMS_analysis/code/6.plot_DMS_data.R") 
+plotSiteDiffSel(
+  site_diffsel_path = "../final_files/1.DMS_analysis/DMS_site_diffsel/DMS_site_differential_selection.csv",
+  picked_muts_path = "1.DMS_analysis/generic_files/picked_mutants.csv",
+  cvb3_annotation_path = "./1.DMS_analysis/generic_files/p1p2p3_site_table.csv",
+  color_p1 = "#099396",
+  color_p2 = "#ed9c3a",
+  color_p3 = "#bb3e0b",
+  out_dir_plot = "../final_files/1.DMS_analysis/plots/fig.1d_site_diffsel/",
+  plot_name = "Fig.1d_site_differential_selection", 
+  plot_format = "pdf", 
+  print_significant = TRUE)
+
+
+```
+
+
+# Plot of individual validation 
+```{r}
+
+source("./2.Validation/code/1.validation_DMS.R")
+
+## barplot showing surviving fractions of the mutants relative to WT
+plotValidation(
+  data_dir = "../raw_data/4.validation_dms/raw_counts_collapsed.csv",
+  out_dir = "../final_files/2.validation_DMS/plots/Supp_fig.3_mutants_validation/",
+  write_plot_data = TRUE,
+  plot_data_out_dir = "../final_files/2.validation_DMS/plots/Supp_fig.3_mutants_validation/",
+  plot_name = "Supp_fig.3_mutants_validation",
+  plot_format = "pdf", 
+  color_p1 = "#099396", 
+  color_p2 = "#ed9c3a", 
+  color_p3 = "#bb3e0b",
+  plot_width = 12, 
+  plot_height = 7,
+  paired_test = TRUE)
+
+## correlation between surviving fraction and DMS values = how well did DMS do at predicting phenotypes?
+
+plotCorrelationValidationDiffsel(
+ site_diffsel_dir = "../final_files/1.DMS_analysis/DMS_site_diffsel/DMS_site_differential_selection.csv",
+  mut_diffsel_dir = "../final_files/1.DMS_analysis/DMS_mut_diffsel/DMS_mut_diffsel.csv",
+  validation_dir = "../final_files/2.validation_DMS/plots/Supp_fig.3_mutants_validation/Supp_fig.3_mutants_validation_data.csv",
+  site_or_mut_diffsel = "mut",
+  plot_name = "Fig.1f_correlation_diffsel_fracsuv",
+  out_dir = "../final_files/2.validation_DMS/plots/fig.1f_correlation_diffsel_fracsurv_site/",
+  color_p1 = "#099396", 
+  color_p2 = "#ed9c3a", 
+  color_p3 = "#bb3e0b",
+  plot_width = 180, 
+  plot_height = 140,
+  plot_units = "mm", 
+  pool_all = TRUE)
+
+```
+
+
+
+# Plot of characterization of the picked mutants
+
+```{r}
+## Plot barplot of fitness with stats Suppl 4
+source("./4.characterization_mutants/code/1.1.ExperimentalFitness.R")
+plotExperimentalFitness(
+  exp_fitness_dir = "../raw_data/5.experimental_fitness/raw_counts_fitness_collapsed.csv",
+  selected_mutants = "../scripts/4.characterization_mutants/generic_files/characterization_mutants_info.csv",
+  plot_name = "Supple_fig.4b_experimental_fitness",
+  out_dir = "../final_files/3.characterization_mutants/plots/supp_4/",
+  color_p1 = "#099396", 
+  color_p2 = "#ed9c3a", 
+  color_p3 = "#bb3e0b",
+  write_plot_data = TRUE,
+  plot_data_out_dir = "../final_files/3.characterization_mutants/plots/supp_4/",
+  plot_width = 150, 
+  plot_height = 130,
+  plot_units = "mm", 
+  plot_format = "pdf")
+
+
+
+# Plot of the one step growth curves of the mutants  Suppl.fig6
+source("./4.characterization_mutants/code/1.OneStepGrowthCUrve.R")
+plotOneStepGrowthCurve(
+  data_dir = "../raw_data/6.characterization_picked_mutants/raw_titers_curve_moa_muts.csv",
+  plot_name = "Suppl_fig.4b_one_step_growth_curves",
+  out_dir = "../final_files/3.characterization_mutants/plots/supp_4/",
+  mutants_info = "./1.DMS_analysis/generic_files/picked_mutants.csv",
+  plot_height = 130,
+  plot_width = 200,
+  plot_units = "mm",
+  plot_format = "pdf"
+)
+
+# Plot of the qpcr to measure IFNB1 
+source("./4.characterization_mutants/code/2.qPCR_IFNB_GAPDH.R")
+analyzeIfnQpcr(
+  ct_dir = "../raw_data/6.characterization_picked_mutants/raw_data_ifnb_qpcr.csv", 
+  out_dir = "../final_files/3.characterization_mutants/plots/fig.2a_ifnb_rel_expression/",
+  plot_name = "Fig.2a_relative_expression_ifnb_in_vitro", 
+  plot_height = 130,
+  plot_width = 230,
+  plot_units = "mm",
+  plot_format = "pdf",
+  mutants_info_path = "4.characterization_mutants/generic_files/characterization_mutants_info.csv",
+  order_muts =c("VP4-N18R","VP1-G837N","2A-delta859", "2A-D902S","2A-P924F","2A-Y945E","2B-E1008L",
+  "2C-K1359H", "3A-K1468W","3B-K1528T","3C-T1660W", "WT","dummy1", "dummy2", "3A-E1461D"),
+  resistant_color = "#DD1717",
+  sensitive_color = "#0F4392")
+
+
+source("./4.characterization_mutants/code/2.1.plotWestern.R")
+# Plot of p-irf3 western
+plotWestern(
+  data_dir = "../raw_data/6.characterization_picked_mutants/densitometry_western_blots.xlsx",
+  desired_blot = "IRF3",
+  out_dir = "../final_files/3.characterization_mutants/plots/fig.2b_irf3_western/",
+  plot_name = "fig.2b_irf3_western", 
+  experiment = "all",
+  resistant_color = "#DD1717",
+  sensitive_color = "#0F4392",
+  plot_format = "pdf", 
+  plot_units = "mm",
+  plot_height = 130,
+  plot_width = 230)
+
+# Plot of p-PKR western
+ plotWestern(
+  data_dir = "../raw_data/6.characterization_picked_mutants/densitometry_western_blots.xlsx",
+  desired_blot = "PKR",
+  out_dir = "../final_files/3.characterization_mutants/plots/fig.2c_pkr_western/",
+  plot_name = "fig.2c_pkr_western", 
+  experiment = "all",
+  resistant_color = "#DD1717",
+  sensitive_color = "#0F4392",
+  plot_format = "pdf", 
+  plot_units = "mm",
+  plot_height = 130,
+  plot_width = 230)
+
+
+# To plot volcano plot of Y945E vs WT DIA-MS
+source("./4.characterization_mutants/code/4.volcanoPlot_MS_Y945E_vs_WT.R")
+msVolcanoPlot(
+  ms_data_dir = "../raw_data/6.characterization_picked_mutants/raw_logfc_MS_Y945E_vs_wt.csv",
+  out_dir = "../final_files/3.characterization_mutants/plots/fig3.e_volcano_plot_GO/",
+  plot_name = "fig.3e_volcano_plot_Y945E_vs_wt",
+  plot_width = 200,
+  plot_height = 130,
+  plot_units = "mm",
+  plot_width_go = 150,
+  plot_height_go = 75)
+
+# Plot the triGFP data
+source("./4.characterization_mutants/code/5.trIGFP.R")
+triGFPvalidation(
+  trigfp_data_dir = "../raw_data/6.characterization_picked_mutants/raw_tripartite_GFP_assay.csv",
+  out_dir = "../final_files/3.characterization_mutants/plots/fig.3f_tripartite_gfp/",
+  plot_name = "fig.3f_triGFP_assay",
+  plot_width = 180,
+  plot_height = 110,
+  plot_units = "mm")
+
+
+```
+

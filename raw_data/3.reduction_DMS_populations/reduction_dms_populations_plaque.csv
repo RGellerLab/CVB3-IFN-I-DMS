@@ -1,0 +1,19 @@
+library,region,condition ,pfu_ml,replicate
+L1,p3,ifn,600000,rep1
+L2,p3,ifn,250000,rep1
+L3,p3,ifn,800000,rep1
+L1,p3,ctr,9500000,rep1
+L2,p3,ctr,3500000,rep1
+L3,p3,ctr,6000000,rep1
+L1,p2,ifn,1400000,rep1
+L2,p2,ifn,1700000,rep1
+L3,p2,ifn,1550000,rep1
+L1,p2,ctr,13500000,rep1
+L2,p2,ctr,40000000,rep1
+L3,p2,ctr,15500000,rep1
+L1,p1,ifn,800000,rep1
+L2,p1,ifn,900000,rep1
+L3,p1,ifn,650000,rep1
+L1,p1,ctr,10000000,rep1
+L2,p1,ctr,13000000,rep1
+L3,p1,ctr,24500000,rep1

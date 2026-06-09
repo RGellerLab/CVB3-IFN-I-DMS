@@ -1,0 +1,2 @@
+This repository contains the scripts and data for the analysis of mutations altering IFN-I sensitivity in the CVB3 genome. 
+In the scripts folder, you can find a quarto markdown file that performs all the analysis found in the paper. All the raw data is organized in directories within the raw_data folder. 

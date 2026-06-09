@@ -1,0 +1,13 @@
+mutant_name,phenotype ,protein,precursor
+N18R,resistant,VP4,P1
+G837N,sensitive,VP1,P1
+D902S,sensitive,2A,P2
+P924F,resistant,2A,P2
+Y945E,sensitive,2A,P2
+E1008L,sensitive,2B,P2
+K1359H,resistant,2C,P2
+E1461D,sensitive,3A,P3
+K1468W,resistant,3A,P3
+K1528T,sensitive,3B,P3
+T1660W,sensitive,3C,P3
+delta859,sensitive,2A,P2
