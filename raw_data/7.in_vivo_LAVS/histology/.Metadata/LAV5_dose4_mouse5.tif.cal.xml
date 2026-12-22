@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Item xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/LeicaMicrosystems.DataEntities.V3_2">
+  <Id>2030abd0-8396-4491-aa9c-6ecf940d7ab1</Id>
+  <ParentId i:nil="true" />
+  <LinkedItemId i:nil="true" />
+  <Type>Computer</Type>
+  <SubType i:nil="true" />
+  <Index i:nil="true" />
+  <Name>Computer</Name>
+  <FolderTypeId i:nil="true" />
+  <Keywords i:nil="true" />
+  <LastModifiedDate>0001-01-01T00:00:00</LastModifiedDate>
+  <Owner i:nil="true" />
+  <Reader i:nil="true" />
+  <Children>
+    <Item>
+      <Id>c26d215b-15d1-4bd9-a309-8ff9151f1d32</Id>
+      <ParentId>2030abd0-8396-4491-aa9c-6ecf940d7ab1</ParentId>
+      <LinkedItemId i:nil="true" />
+      <Type>Drive</Type>
+      <SubType>Disco fijo local (C:)</SubType>
+      <Index i:nil="true" />
+      <Name>C:\</Name>
+      <FolderTypeId i:nil="true" />
+      <Keywords i:nil="true" />
+      <LastModifiedDate>0001-01-01T00:00:00</LastModifiedDate>
+      <Owner i:nil="true" />
+      <Reader i:nil="true" />
+      <Children>
+        <Item>
+          <Id>99f6f997-1450-4482-979d-087e5eeb02fa</Id>
+          <ParentId>c26d215b-15d1-4bd9-a309-8ff9151f1d32</ParentId>
+          <LinkedItemId i:nil="true" />
+          <Type>Folder</Type>
+          <SubType i:nil="true" />
+          <Index i:nil="true" />
+          <Name>Users</Name>
+          <FolderTypeId i:nil="true" />
+          <Keywords i:nil="true" />
+          <LastModifiedDate>0001-01-01T00:00:00</LastModifiedDate>
+          <Owner i:nil="true" />
+          <Reader i:nil="true" />
+          <Children>
+            <Item>
+              <Id>8ad3e06b-882a-45e3-98d6-70eaac758206</Id>
+              <ParentId>99f6f997-1450-4482-979d-087e5eeb02fa</ParentId>
+              <LinkedItemId i:nil="true" />
+              <Type>Folder</Type>
+              <SubType i:nil="true" />
+              <Index i:nil="true" />
+              <Name>SCSIE</Name>
+              <FolderTypeId i:nil="true" />
+              <Keywords i:nil="true" />
+              <LastModifiedDate>0001-01-01T00:00:00</LastModifiedDate>
+              <Owner i:nil="true" />
+              <Reader i:nil="true" />
+              <Children>
+                <Item>
+                  <Id>9685e2d7-e37b-42ed-afb6-705973382a29</Id>
+                  <ParentId>8ad3e06b-882a-45e3-98d6-70eaac758206</ParentId>
+                  <LinkedItemId i:nil="true" />
+                  <Type>Folder</Type>
+                  <SubType i:nil="true" />
+                  <Index i:nil="true" />
+                  <Name>Sebastian</Name>
+                  <FolderTypeId i:nil="true" />
+                  <Keywords i:nil="true" />
+                  <LastModifiedDate>2026-05-05T09:41:33.5355864+02:00</LastModifiedDate>
+                  <Owner i:nil="true" />
+                  <Reader i:nil="true" />
+                  <Children>
+                    <Item>
+                      <Id>bc8c3173-9317-4685-b210-86f5bcd32eb0</Id>
+                      <ParentId>9685e2d7-e37b-42ed-afb6-705973382a29</ParentId>
+                      <LinkedItemId i:nil="true" />
+                      <Type>Collection</Type>
+                      <SubType>Image</SubType>
+                      <Index i:nil="true" />
+                      <Name>LAV5_dose4_mouse5.tif</Name>
+                      <FolderTypeId i:nil="true" />
+                      <Keywords></Keywords>
+                      <LastModifiedDate>2026-05-05T09:41:43.3391471+02:00</LastModifiedDate>
+                      <Owner i:nil="true" />
+                      <Reader i:nil="true" />
+                      <Children>
+                        <Item>
+                          <Id>b8c83239-c4af-4381-bd0e-8a2d46a14ceb</Id>
+                          <ParentId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ParentId>
+                          <LinkedItemId i:nil="true" />
+                          <Type>Leaf</Type>
+                          <SubType>Image</SubType>
+                          <Index i:nil="true" />
+                          <Name>LAV5_dose4_mouse5.tif</Name>
+                          <FolderTypeId i:nil="true" />
+                          <Keywords></Keywords>
+                          <LastModifiedDate>2026-05-05T09:41:33.808602+02:00</LastModifiedDate>
+                          <Owner i:nil="true" />
+                          <Reader i:nil="true" />
+                          <Children>
+                            <Item>
+                              <Id>3e53fd4f-2202-46d3-af59-f0642df38b01</Id>
+                              <ParentId>b8c83239-c4af-4381-bd0e-8a2d46a14ceb</ParentId>
+                              <LinkedItemId i:nil="true" />
+                              <Type>Derived</Type>
+                              <SubType>Image</SubType>
+                              <Index i:nil="true" />
+                              <Name>LAV5_dose4_mouse5.tif.thb</Name>
+                              <FolderTypeId i:nil="true" />
+                              <Keywords></Keywords>
+                              <LastModifiedDate>2026-05-05T09:41:33.808602+02:00</LastModifiedDate>
+                              <Owner i:nil="true" />
+                              <Reader i:nil="true" />
+                            </Item>
+                          </Children>
+                        </Item>
+                        <Item>
+                          <Id>454d7a5a-efdb-4017-9fdd-7631e14c2718</Id>
+                          <ParentId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ParentId>
+                          <LinkedItemId i:nil="true" />
+                          <Type>Leaf</Type>
+                          <SubType>DXAnnotationData</SubType>
+                          <Index i:nil="true" />
+                          <Name>LAV5_dose4_mouse5.tif.anx</Name>
+                          <FolderTypeId i:nil="true" />
+                          <Keywords></Keywords>
+                          <LastModifiedDate>2026-05-05T09:41:33.5915896+02:00</LastModifiedDate>
+                          <Owner i:nil="true" />
+                          <Reader i:nil="true" />
+                        </Item>
+                        <Item>
+                          <Id>5d8bef42-f8e7-41b1-91c2-8b32df4d6a1e</Id>
+                          <ParentId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ParentId>
+                          <LinkedItemId i:nil="true" />
+                          <Type>Leaf</Type>
+                          <SubType>DXScaleBarSettingsData</SubType>
+                          <Index i:nil="true" />
+                          <Name>LAV5_dose4_mouse5.tif.sbx</Name>
+                          <FolderTypeId i:nil="true" />
+                          <Keywords></Keywords>
+                          <LastModifiedDate>2026-05-05T09:41:33.5955898+02:00</LastModifiedDate>
+                          <Owner i:nil="true" />
+                          <Reader i:nil="true" />
+                        </Item>
+                        <Item>
+                          <Id>ffea4d7c-c00f-4a4d-87c4-8c2117975320</Id>
+                          <ParentId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ParentId>
+                          <LinkedItemId i:nil="true" />
+                          <Type>Leaf</Type>
+                          <SubType>DXExtendedAnnotationData</SubType>
+                          <Index i:nil="true" />
+                          <Name>LAV5_dose4_mouse5.tif.eax</Name>
+                          <FolderTypeId i:nil="true" />
+                          <Keywords></Keywords>
+                          <LastModifiedDate>2026-05-05T09:41:33.6005901+02:00</LastModifiedDate>
+                          <Owner i:nil="true" />
+                          <Reader i:nil="true" />
+                        </Item>
+                      </Children>
+                      <ItemValues>
+                        <ItemValue>
+                          <Id>09769894-2a89-4142-8a69-4ad4433a2f28</Id>
+                          <ItemId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ItemId>
+                          <Name>Image_Description</Name>
+                          <Value xmlns:d14p1="http://www.w3.org/2001/XMLSchema" i:type="d14p1:string"></Value>
+                        </ItemValue>
+                        <ItemValue>
+                          <Id>fcdc79aa-29ba-486d-93be-c9086104c78d</Id>
+                          <ItemId>bc8c3173-9317-4685-b210-86f5bcd32eb0</ItemId>
+                          <Name>Image_Notes</Name>
+                          <Value xmlns:d14p1="http://www.w3.org/2001/XMLSchema" i:type="d14p1:string"></Value>
+                        </ItemValue>
+                      </ItemValues>
+                      <LasImage>
+                        <Id>bc8c3173-9317-4685-b210-86f5bcd32eb0</Id>
+                        <Included>false</Included>
+                        <Processed>true</Processed>
+                        <UnitName>Nanometers</UnitName>
+                        <CreationUserName>PC-LEICA-DMR\SCSIE</CreationUserName>
+                        <ModificationUserName>PC-LEICA-DMR\SCSIE</ModificationUserName>
+                        <AcquiredDate>2026-05-05T09:41:33.5575876+02:00</AcquiredDate>
+                        <CreationDate>2026-05-05T09:41:33.5355864+02:00</CreationDate>
+                        <ImportDate i:nil="true" />
+                        <XMetresPerPixel>8.4999847412109372E-07</XMetresPerPixel>
+                        <YMetresPerPixel>8.4999847412109372E-07</YMetresPerPixel>
+                        <BitDepth>24</BitDepth>
+                        <NumPixelsX>2560</NumPixelsX>
+                        <NumPixelsY>1920</NumPixelsY>
+                        <FileSize>14745948</FileSize>
+                        <DecimalPlaces>0</DecimalPlaces>
+                        <Camera>
+                          <Id>bc8c3173-9317-4685-b210-86f5bcd32eb0</Id>
+                          <Name>DFC450 C</Name>
+                          <Serial_Number>543632011</Serial_Number>
+                          <Exposure>84,8 ms</Exposure>
+                          <Gamma>0,55</Gamma>
+                          <Gain>1,0 x</Gain>
+                          <Auto_Exposure>Desactivado</Auto_Exposure>
+                          <Brightness i:nil="true" />
+                          <Black_Clip>0</Black_Clip>
+                          <White_Clip>255</White_Clip>
+                          <Image_Type>Color</Image_Type>
+                          <Capture_Format>2560 x 1920,    Full Frame HQ</Capture_Format>
+                          <Shading>(Ninguno)</Shading>
+                          <Sharpening>Desactivado</Sharpening>
+                        </Camera>
+                        <ImageValues>
+                          <ImageValue>
+                            <Id>08f97844-f309-4c53-b9c4-f421f1555584</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Stand_Name</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">DM2500</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>11537a0a-b10f-4588-8b90-051ff1e2c2ef</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Ports_Port_Name</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">VISUAL</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>c83dd17f-749f-499d-a42a-787fcd44d1de</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Ports_Port_Magnification</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">10</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>55b852e3-3548-485d-9381-5ded958a65cb</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Ports_Port_Article_No</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">11507808</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>fbff0d3a-bac3-4dbc-aee0-566f101cec7d</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Ports_Article_No</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">11501191</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>10862bee-d2e3-4ec6-be7d-7ffae20d771a</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Ports_Num</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">3</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>14fa5c41-c029-4633-a06f-f38063608a1a</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Magchanger_Magnification</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">1</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>776b8f71-10c9-47b1-a667-e33241a1642d</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Nosepiece_Objective_Magnification</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">4</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>34fef246-3e79-4811-bb2b-70a381dbdfd7</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Nosepiece_Objective_Article_No</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">11506226</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>52f092ea-aa7e-4432-8928-dcfc228c3a92</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Nosepiece_Objective_Aperture</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">1</Value>
+                          </ImageValue>
+                          <ImageValue>
+                            <Id>3b0bed59-92de-48ff-99cf-a7c0e33247b7</Id>
+                            <LasImageId>bc8c3173-9317-4685-b210-86f5bcd32eb0</LasImageId>
+                            <Name>Microscope_Nosepiece_Objective_Type</Name>
+                            <Type>System.String</Type>
+                            <Value xmlns:d15p1="http://www.w3.org/2001/XMLSchema" i:type="d15p1:string">DRY</Value>
+                          </ImageValue>
+                        </ImageValues>
+                      </LasImage>
+                    </Item>
+                  </Children>
+                </Item>
+              </Children>
+            </Item>
+          </Children>
+        </Item>
+      </Children>
+    </Item>
+  </Children>
+</Item>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<DXExtendedAnnotationSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.leica.com">
+  <IsShowExtendAnnotation>false</IsShowExtendAnnotation>
+  <IsBurnIn>true</IsBurnIn>
+  <HasPendingBurnIn>false</HasPendingBurnIn>
+  <ImageSize>
+    <Width>2560</Width>
+    <Height>1920</Height>
+  </ImageSize>
+  <CurrentExtendedSetting>
+    <ArrowLineLabelText />
+    <LineWidth>0.86958457406043144</LineWidth>
+    <EndBarLength>32.59375</EndBarLength>
+    <IsShowOutLine>false</IsShowOutLine>
+    <ImageSize>
+      <Width>0</Width>
+      <Height>0</Height>
+    </ImageSize>
+    <IsRenderUsingWordWrap>false</IsRenderUsingWordWrap>
+    <ImagePath>C:\Users\Public\Documents\Leica Application Suite\Annotation Templates\Logos</ImagePath>
+    <RenderMode>Normal</RenderMode>
+    <ScaleBarMode>TopLeft</ScaleBarMode>
+    <LabelFont>
+      <Size>499.999939</Size>
+      <Name>Arial</Name>
+      <Style>Regular</Style>
+    </LabelFont>
+    <LineColour>-65536</LineColour>
+    <LabelTextColor>-1</LabelTextColor>
+    <LabelBackgroundColor>-10144213</LabelBackgroundColor>
+    <FillColor>-256</FillColor>
+  </CurrentExtendedSetting>
+  <Calibration>
+    <Units>nm</Units>
+    <MetresPerPixel>1.700000762939453E-06</MetresPerPixel>
+  </Calibration>
+</DXExtendedAnnotationSettings>

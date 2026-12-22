@@ -1,0 +1,6 @@
+mutant_name,phenotype ,protein,precursor
+G837N,sensitive,VP1,P1
+D902S,sensitive,2A,P2
+Y945E,sensitive,2A,P2
+E1008L,sensitive,2B,P2
+E1461D,sensitive,3A,P3
