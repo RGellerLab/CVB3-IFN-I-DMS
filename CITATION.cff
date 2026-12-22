@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this dataset or analysis code, please cite it as described below."
+type: dataset
+authors:
+  - family-names: Velandia Álvarez
+    given-names: Sebastian
+  - family-names: Hafzadi
+    given-names: Liat
+  - family-names: Álvarez-Rodríguez
+    given-names: Beatriz
+  - family-names: Zwaagstra
+    given-names: Marleen
+  - family-names: Hagai
+    given-names: Tzachi
+  - family-names: van Kuppeveld
+    given-names: Frank
+  - family-names: Geller
+    given-names: Ron
+
+title: "Uncovering determinants of type I interferon sensitivity across the coxsackievirus B3 proteome enables rational design of live-attenuated vaccines"
+version: 1.0.0
+date-released: 2026-12-22
+repository-code: "https://github.com/RGellerLab/CVB3-IFN-I-DMS"
